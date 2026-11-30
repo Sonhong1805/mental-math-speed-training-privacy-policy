@@ -9,8 +9,19 @@
   <link rel="icon" type="image/png" href="app-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=2.0">
+  <style>
+    /* Critical i18n rules - prevents dual-language flash even if external CSS is caching */
+    [data-current-lang="en"] [data-lang="vi"],
+    [data-current-lang="en"] .lang-vi {
+      display: none !important;
+    }
+    [data-current-lang="vi"] [data-lang="en"],
+    [data-current-lang="vi"] .lang-en {
+      display: none !important;
+    }
+  </style>
+  <script src="script.js?v=2.0" defer></script>
 </head>
 <body data-current-lang="en">
   <!-- Header / Hero Banner -->
