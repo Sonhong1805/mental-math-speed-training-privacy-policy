@@ -128,35 +128,35 @@ a:focus-visible {
    -------------------------------------------------------------------------- */
 .hero {
   position: relative;
-  background:
-    radial-gradient(circle at 10% 20%, rgba(59, 130, 246, 0.35) 0%, transparent 40%),
-    radial-gradient(circle at 88% 85%, rgba(245, 158, 11, 0.22) 0%, transparent 42%),
-    linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #2563eb 100%);
+  background-color: #021235;
+  background-image: 
+    linear-gradient(rgba(2, 18, 55, 0.42), rgba(2, 18, 55, 0.55)),
+    url('background.png');
+  background-position: center 25%;
+  background-size: cover;
+  background-repeat: no-repeat;
   color: #ffffff;
-  padding: 56px 20px 84px;
+  padding: 32px 24px 72px;
+  min-height: 340px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box;
   overflow: hidden;
 }
 
 /* Geometric math accents in hero background */
 .hero::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-image: 
-    radial-gradient(rgba(255, 255, 255, 0.08) 1.5px, transparent 1.5px);
-  background-size: 32px 32px;
-  opacity: 0.6;
-  pointer-events: none;
+  display: none;
 }
 
 .hero-inner {
   max-width: 860px;
-  margin: 0 auto;
+  width: 100%;
+  margin: 0 auto auto;
   display: flex;
   align-items: center;
+  justify-content: flex-start;
   gap: 24px;
   position: relative;
   z-index: 1;
@@ -244,8 +244,8 @@ h1 {
    -------------------------------------------------------------------------- */
 .page {
   max-width: 860px;
-  margin: -48px auto 0;
-  padding: 0 18px 40px;
+  margin: -36px auto 0;
+  padding: 0 18px 48px;
   position: relative;
   z-index: 2;
 }
@@ -605,6 +605,154 @@ footer a:hover {
 }
 
 /* --------------------------------------------------------------------------
+   Language Visibility & Internationalization
+   -------------------------------------------------------------------------- */
+[data-current-lang="en"] [data-lang="vi"],
+[data-current-lang="en"] .lang-vi {
+  display: none !important;
+}
+
+[data-current-lang="vi"] [data-lang="en"],
+[data-current-lang="vi"] .lang-en {
+  display: none !important;
+}
+
+.policy-section {
+  scroll-margin-top: 36px;
+  position: relative;
+}
+
+/* --------------------------------------------------------------------------
+   Top Navigation Bar & Language Switcher
+   -------------------------------------------------------------------------- */
+.hero-topbar {
+  max-width: 860px;
+  width: 100%;
+  margin: 0 auto 24px;
+  display: flex;
+  justify-content: flex-end;
+  position: relative;
+  z-index: 3;
+}
+
+.hero-topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.lang-switch-group {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: var(--radius-full);
+  padding: 3px;
+  gap: 3px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.lang-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.8);
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  outline: none;
+  white-space: nowrap;
+}
+
+.lang-btn:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.lang-btn:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.lang-btn.active {
+  background: #ffffff;
+  color: #1e3a8a;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+.lang-btn.active:hover {
+  background: #ffffff;
+  color: #1e3a8a;
+}
+
+/* --------------------------------------------------------------------------
+   Floating Controls (Back to Top)
+   -------------------------------------------------------------------------- */
+.floating-controls {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 999;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(16px);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+}
+
+.floating-controls.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.floating-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  outline: none;
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.floating-btn:hover {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(37, 99, 235, 0.35);
+}
+
+.floating-btn:focus-visible {
+  outline: 3px solid var(--primary-light);
+  outline-offset: 2px;
+}
+
+.floating-btn svg {
+  stroke: currentColor;
+}
+
+/* --------------------------------------------------------------------------
    Mobile Adjustments
    -------------------------------------------------------------------------- */
 @media (max-width: 640px) {
@@ -613,13 +761,34 @@ footer a:hover {
   }
 
   .hero {
-    padding: 38px 16px 68px;
+    padding: 24px 16px 48px;
+    min-height: 280px;
+  }
+
+  .hero-topbar {
+    margin-bottom: 20px;
+    justify-content: flex-end;
+  }
+
+  .lang-btn {
+    padding: 5px 12px;
+    font-size: 13px;
   }
 
   .hero-inner {
     flex-direction: column;
     align-items: flex-start;
+    text-align: left;
     gap: 16px;
+    margin: 0 auto;
+  }
+
+  .eyebrow {
+    justify-content: flex-start;
+  }
+
+  .updated {
+    margin: 0;
   }
 
   .app-icon {
@@ -629,7 +798,7 @@ footer a:hover {
   }
 
   .page {
-    margin-top: -38px;
+    margin-top: -24px;
     padding: 0 12px 32px;
   }
 
@@ -644,6 +813,11 @@ footer a:hover {
 
   ul.defs > li {
     padding: 12px 14px;
+  }
+
+  .floating-controls {
+    bottom: 16px;
+    right: 16px;
   }
 }
 

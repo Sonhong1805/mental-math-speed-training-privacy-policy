@@ -10,18 +10,42 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
-<body cz-shortcut-listen="true">
+<body data-current-lang="en">
   <!-- Header / Hero Banner -->
   <header class="hero">
+    <!-- Top Navigation Bar & Language Switcher -->
+    <div class="hero-topbar">
+      <div class="hero-topbar-inner">
+        <div class="lang-switch-group" role="group" aria-label="Select language / Chọn ngôn ngữ">
+          <button type="button" class="lang-btn active" data-lang-choice="en" aria-pressed="true" title="Switch to English">English</button>
+          <button type="button" class="lang-btn" data-lang-choice="vi" aria-pressed="false" title="Chuyển sang Tiếng Việt">Tiếng Việt</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero Content -->
     <div class="hero-inner">
       <img class="app-icon" src="app-icon.png" width="92" height="92" alt="Mental Math Speed Training App Icon">
       <div class="hero-text">
-        <p class="eyebrow">
-          Mental Math Speed Training <span class="eyebrow-badge">Innofly</span>
-        </p>
-        <h1>Privacy Policy</h1>
-        <p class="updated">Last updated: November 19, 2026</p>
+        <!-- English Hero Header -->
+        <div data-lang="en">
+          <p class="eyebrow">
+            Mental Math Speed Training <span class="eyebrow-badge">Innofly</span>
+          </p>
+          <h1>Privacy Policy</h1>
+          <p class="updated">Last updated: November 30, 2026</p>
+        </div>
+
+        <!-- Vietnamese Hero Header -->
+        <div data-lang="vi">
+          <p class="eyebrow">
+            Luyện Tính Nhẩm Nhanh <span class="eyebrow-badge">Innofly</span>
+          </p>
+          <h1>Chính Sách Quyền Riêng Tư</h1>
+          <p class="updated">Cập nhật lần cuối: 30 tháng 11, 2026</p>
+        </div>
       </div>
     </div>
   </header>
@@ -29,10 +53,11 @@
   <!-- Main Content Page -->
   <main class="page">
     <article class="card">
-      <!-- Executive Summary Card -->
-      <div class="summary-box">
+
+      <!-- Executive Summary Card (English) -->
+      <div class="summary-box" data-lang="en">
         <div class="summary-title">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
           </svg>
           Executive Summary &amp; Privacy First
@@ -47,8 +72,26 @@
         </div>
       </div>
 
-      <!-- Table of Contents -->
-      <nav class="toc" aria-label="Contents">
+      <!-- Executive Summary Card (Vietnamese) -->
+      <div class="summary-box" data-lang="vi">
+        <div class="summary-title">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+          Tóm Tắt &amp; Cam Kết Bảo Mật Quyền Riêng Tư
+        </div>
+        <p>Ứng dụng <strong>Luyện Tính Nhẩm Nhanh</strong> (<em>Mental Math Speed Training</em>) được thiết kế với tiêu chí bảo vệ quyền riêng tư là cốt lõi. Chúng tôi <strong>không yêu cầu đăng ký hoặc đăng nhập tài khoản</strong>, và <strong>không thu thập bất kỳ thông tin nhận dạng cá nhân trực tiếp nào</strong> (như họ tên đầy đủ, email, số điện thoại hay vị trí địa lý của bạn).</p>
+        <p>Toàn bộ lịch sử giải toán, chuỗi ngày rèn luyện liên tục, tỷ lệ tính đúng và tùy chỉnh đồng hồ bấm giờ đều được lưu trữ an toàn, độc quyền ngay trên thiết bị cục bộ của bạn.</p>
+        <div class="summary-badges">
+          <span class="summary-badge-item">✓ Hoạt Động Ngoại Tuyến 100%</span>
+          <span class="summary-badge-item">✓ Không Cần Tài Khoản</span>
+          <span class="summary-badge-item">✓ Chỉ Lưu Trữ Trên Thiết Bị</span>
+          <span class="summary-badge-item">✓ Tuân Thủ GDPR &amp; COPPA</span>
+        </div>
+      </div>
+
+      <!-- Table of Contents (English) -->
+      <nav class="toc" aria-label="Contents" data-lang="en">
         <p class="toc-title">Contents</p>
         <ol>
           <li><a href="#interpretation-and-definitions">Interpretation &amp; Definitions</a></li>
@@ -65,195 +108,467 @@
         </ol>
       </nav>
 
-      <p>This Privacy Policy describes Our policies and procedures regarding the collection, use, and disclosure of information when You use the mobile application <strong>Mental Math Speed Training</strong> (the "Service", "Application", or "App") and informs You of Your privacy rights and legal protections.</p>
-      <p>By downloading, installing, or using the Application, You acknowledge the practices described in this Privacy Policy. We process data strictly where We have a lawful basis to do so, including Your explicit consent where required under applicable data protection regulations.</p>
+      <!-- Table of Contents (Vietnamese) -->
+      <nav class="toc" aria-label="Mục lục nội dung" data-lang="vi">
+        <p class="toc-title">Mục Lục Nội Dung</p>
+        <ol>
+          <li><a href="#interpretation-and-definitions">Giải Thích &amp; Định Nghĩa</a></li>
+          <li><a href="#offline-first-architecture">Kiến Trúc Hoạt Động Ngoại Tuyến</a></li>
+          <li><a href="#collecting-and-using-your-personal-information">Thu Thập &amp; Sử Dụng Thông Tin</a></li>
+          <li><a href="#third-party-services">Dịch Vụ &amp; Quảng Cáo Bên Thứ Ba</a></li>
+          <li><a href="#device-permissions">Quyền Truy Cập Thiết Bị</a></li>
+          <li><a href="#data-retention-and-deletion">Lưu Trữ &amp; Xóa Dữ Liệu</a></li>
+          <li><a href="#children-s-and-minors-privacy">Quyền Riêng Tư Của Trẻ Em</a></li>
+          <li><a href="#security-of-your-data">Bảo Mật Dữ Liệu Của Bạn</a></li>
+          <li><a href="#links-to-other-websites">Liên Kết Đến Trang Web Khác</a></li>
+          <li><a href="#changes-to-this-privacy-policy">Thay Đổi Chính Sách Này</a></li>
+          <li><a href="#contact-us">Thông Tin Liên Hệ</a></li>
+        </ol>
+      </nav>
 
-      <!-- Section 1 -->
-      <h2 id="interpretation-and-definitions">Interpretation &amp; Definitions</h2>
-      <h3>Interpretation</h3>
-      <p>The capitalized terms used in this document have specific meanings defined below. These definitions shall have the same meaning regardless of whether they appear in singular or in plural forms.</p>
-
-      <h3>Definitions</h3>
-      <p>For the purposes of this Privacy Policy:</p>
-      <ul class="defs">
-        <li>
-          <p><strong>Application</strong> (or "App") refers to <strong>Mental Math Speed Training</strong> (also distributed under the name <em>Luyện Tính Nhẩm Nhanh</em>), the mobile software application developed and distributed by the Company.</p>
-        </li>
-        <li>
-          <p><strong>Company</strong> (referred to as either "the Company", "We", "Us" or "Our" in this Privacy Policy) refers to <strong>Innofly</strong> (Vietnam).</p>
-        </li>
-        <li>
-          <p><strong>Country/Jurisdiction</strong> refers to: Vietnam.</p>
-        </li>
-        <li>
-          <p><strong>Device</strong> means any mobile phone, tablet, or portable handheld digital terminal that can run the Application.</p>
-        </li>
-        <li>
-          <p><strong>Personal Data</strong> (or "Personal Information") is any information that relates to an identified or identifiable natural person.</p>
-        </li>
-        <li>
-          <p><strong>Service</strong> refers to the Mental Math Speed Training mobile application.</p>
-        </li>
-        <li>
-          <p><strong>Service Provider</strong> means any third-party technology vendor or platform engaged to facilitate the Service, serve mobile advertisements, provide analytics, or diagnose application crashes (such as Google AdMob and Firebase).</p>
-        </li>
-        <li>
-          <p><strong>Usage Data</strong> refers to technical, non-identifying diagnostic information collected automatically via third-party SDKs when the App is launched or used (e.g., ad engagement events, crash logs, device hardware model, operating system version).</p>
-        </li>
-        <li>
-          <p><strong>You</strong> means the individual user accessing or playing the Application.</p>
-        </li>
-      </ul>
-
-      <!-- Section 2 -->
-      <h2 id="offline-first-architecture">Offline-First Architecture</h2>
-      <p>Mental Math Speed Training was architected from the ground up to empower users to practice arithmetic privately, securely, and seamlessly even without an active internet connection:</p>
-      <ul>
-        <li><strong>No Account Sign-up:</strong> You do not need an email, username, or password to access math practice modes, speed runs, or test labs.</li>
-        <li><strong>On-Device Storage:</strong> All exercise questions, personal best records, training streaks, accuracy metrics, and user configuration settings (vibration, audio volume, practice reminders) are written strictly to your device's sandboxed storage (Hive / SharedPreferences).</li>
-        <li><strong>Zero Central Answer Logging:</strong> We do not operate an external database that records or transmits the math calculations or specific answers You enter in the App.</li>
-      </ul>
-
-      <!-- Section 3 -->
-      <h2 id="collecting-and-using-your-personal-information">Information Collection &amp; Usage</h2>
-      
-      <h3>Personal Data</h3>
-      <p>We <strong>do not</strong> request or collect direct personal identifiers from You. Specifically, We do not collect:</p>
-      <ul>
-        <li>First name, last name, or date of birth</li>
-        <li>Email address or telephone number</li>
-        <li>Home, school, or postal address</li>
-        <li>Credit card, banking, or billing credentials</li>
-        <li>Precise GPS or continuous location data</li>
-      </ul>
-
-      <h3>Usage Data &amp; Diagnostic Identifiers</h3>
-      <p>When You use the Application while connected to the internet, certified third-party SDKs may automatically process pseudonymous technical parameters to ensure application stability and display ads:</p>
-      <ul>
-        <li><strong>Device &amp; System Information:</strong> Device manufacturer, hardware model, operating system version (e.g., Android 14/15, iOS 17/18), system language, display resolution, and time zone.</li>
-        <li><strong>Advertising Identifiers:</strong> Mobile advertising identifiers, such as the Google Advertising ID (GAID) or ID for Advertisers (IDFA). These identifiers are resetable and user-controlled through your device operating system settings.</li>
-        <li><strong>Crash &amp; Diagnostic Logs:</strong> Stack traces, app performance metrics, and error logs collected anonymously to detect and resolve technical defects.</li>
-      </ul>
-
-      <!-- Section 4 -->
-      <h2 id="third-party-services">Third-Party Services &amp; Advertising</h2>
-      <p>The Application integrates industry-standard third-party SDKs to support continued app development, crash troubleshooting, and monetization via advertisements:</p>
-
-      <div class="table-container">
-        <table>
-          <thead>
-            <tr>
-              <th>Service / Partner</th>
-              <th>Role &amp; Function</th>
-              <th>Privacy Governance</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>
-                <strong>Google AdMob</strong>
-                <small>Google LLC</small>
-              </td>
-              <td>Displays banner, interstitial, and rewarded video ads. May process advertising IDs and non-personal ad performance metrics to deliver contextually relevant advertisements.</td>
-              <td><a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">Google Ads Policy</a></td>
-            </tr>
-            <tr>
-              <td>
-                <strong>Google UMP SDK</strong>
-                <small>User Messaging Platform</small>
-              </td>
-              <td>Manages user consent choices in compliance with GDPR (European Economic Area &amp; UK), ePrivacy Directive, and regional privacy frameworks.</td>
-              <td><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a></td>
-            </tr>
-            <tr>
-              <td>
-                <strong>Firebase Diagnostics</strong>
-                <small>Google LLC</small>
-              </td>
-              <td>Collects aggregated, pseudonymous crash telemetry (Firebase Crashlytics) to identify bugs and maintain reliable app performance.</td>
-              <td><a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener noreferrer">Firebase Privacy Center</a></td>
-            </tr>
-          </tbody>
-        </table>
+      <!-- Intro Paragraphs (English) -->
+      <div data-lang="en">
+        <p>This Privacy Policy describes Our policies and procedures regarding the collection, use, and disclosure of information when You use the mobile application <strong>Mental Math Speed Training</strong> (the "Service", "Application", or "App") and informs You of Your privacy rights and legal protections.</p>
+        <p>By downloading, installing, or using the Application, You acknowledge the practices described in this Privacy Policy. We process data strictly where We have a lawful basis to do so, including Your explicit consent where required under applicable data protection regulations.</p>
       </div>
 
-      <p><strong>Managing Personalized Ads:</strong> You can manage or disable personalized advertising anytime directly on your mobile device:</p>
-      <ul>
-        <li><strong>On Android:</strong> Open <em>Settings &rarr; Google &rarr; Ads</em> &rarr; tap <em>Reset advertising ID</em> or <em>Delete advertising ID</em>.</li>
-        <li><strong>On iOS:</strong> Open <em>Settings &rarr; Privacy &amp; Security &rarr; Tracking</em> &rarr; disable tracking permissions for apps.</li>
-      </ul>
+      <!-- Intro Paragraphs (Vietnamese) -->
+      <div data-lang="vi">
+        <p>Chính sách Quyền riêng tư này mô tả các nguyên tắc và quy trình của Chúng tôi liên quan đến việc thu thập, sử dụng và tiết lộ thông tin khi Bạn sử dụng ứng dụng di động <strong>Luyện Tính Nhẩm Nhanh</strong> (tên quốc tế: <em>Mental Math Speed Training</em>, sau đây gọi tắt là "Dịch vụ", "Ứng dụng" hoặc "App") và thông báo cho Bạn về quyền riêng tư cũng như các biện pháp bảo vệ pháp lý của Bạn.</p>
+        <p>Bằng việc tải xuống, cài đặt hoặc sử dụng Ứng dụng, Bạn xác nhận đã hiểu và đồng ý với các thực tiễn được nêu trong Chính sách này. Chúng tôi chỉ xử lý dữ liệu khi có cơ sở pháp lý hợp lệ, bao gồm sự đồng ý rõ ràng của Bạn theo đúng các quy định pháp luật hiện hành về bảo vệ dữ liệu.</p>
+      </div>
+
+      <!-- Section 1 -->
+      <section id="interpretation-and-definitions" class="policy-section">
+        <div data-lang="en">
+          <h2>Interpretation &amp; Definitions</h2>
+          <h3>Interpretation</h3>
+          <p>The capitalized terms used in this document have specific meanings defined below. These definitions shall have the same meaning regardless of whether they appear in singular or in plural forms.</p>
+
+          <h3>Definitions</h3>
+          <p>For the purposes of this Privacy Policy:</p>
+          <ul class="defs">
+            <li>
+              <p><strong>Application</strong> (or "App") refers to <strong>Mental Math Speed Training</strong> (also distributed under the name <em>Luyện Tính Nhẩm Nhanh</em>), the mobile software application developed and distributed by the Company.</p>
+            </li>
+            <li>
+              <p><strong>Company</strong> (referred to as either "the Company", "We", "Us" or "Our" in this Privacy Policy) refers to <strong>Innofly</strong> (Vietnam).</p>
+            </li>
+            <li>
+              <p><strong>Country/Jurisdiction</strong> refers to: Vietnam.</p>
+            </li>
+            <li>
+              <p><strong>Device</strong> means any mobile phone, tablet, or portable handheld digital terminal that can run the Application.</p>
+            </li>
+            <li>
+              <p><strong>Personal Data</strong> (or "Personal Information") is any information that relates to an identified or identifiable natural person.</p>
+            </li>
+            <li>
+              <p><strong>Service</strong> refers to the Mental Math Speed Training mobile application.</p>
+            </li>
+            <li>
+              <p><strong>Service Provider</strong> means any third-party technology vendor or platform engaged to facilitate the Service, serve mobile advertisements, provide analytics, or diagnose application crashes (such as Google AdMob and Firebase).</p>
+            </li>
+            <li>
+              <p><strong>Usage Data</strong> refers to technical, non-identifying diagnostic information collected automatically via third-party SDKs when the App is launched or used (e.g., ad engagement events, crash logs, device hardware model, operating system version).</p>
+            </li>
+            <li>
+              <p><strong>You</strong> means the individual user accessing or playing the Application.</p>
+            </li>
+          </ul>
+        </div>
+
+        <div data-lang="vi">
+          <h2>1. Giải Thích &amp; Định Nghĩa</h2>
+          <h3>Giải Thích Thuật Ngữ</h3>
+          <p>Các thuật ngữ được viết hoa trong tài liệu này có ý nghĩa cụ thể được định nghĩa bên dưới. Các định nghĩa này giữ nguyên giá trị bất kể chúng xuất hiện ở dạng số ít hay số nhiều.</p>
+
+          <h3>Các Định Nghĩa</h3>
+          <p>Nhằm phục vụ cho các điều khoản trong Chính sách Quyền riêng tư này:</p>
+          <ul class="defs">
+            <li>
+              <p><strong>Ứng dụng</strong> (hoặc "App") chỉ phần mềm ứng dụng di động <strong>Luyện Tính Nhẩm Nhanh</strong> (phát hành quốc tế với tên gọi <em>Mental Math Speed Training</em>) do Công ty phát triển và phân phối.</p>
+            </li>
+            <li>
+              <p><strong>Công ty</strong> (được gọi là "Công ty", "Chúng tôi" hoặc "Của chúng tôi" trong Chính sách này) chỉ <strong>Innofly</strong> (Việt Nam).</p>
+            </li>
+            <li>
+              <p><strong>Quốc gia / Khu vực tài phán</strong> chỉ: Việt Nam.</p>
+            </li>
+            <li>
+              <p><strong>Thiết bị</strong> có nghĩa là bất kỳ điện thoại thông minh, máy tính bảng hoặc thiết bị đầu cuối kỹ thuật số di động nào có thể cài đặt và chạy Ứng dụng.</p>
+            </li>
+            <li>
+              <p><strong>Dữ liệu Cá nhân</strong> (hoặc "Thông tin Cá nhân") là bất kỳ thông tin nào liên quan đến một thể nhân đã được xác định hoặc có thể nhận dạng được.</p>
+            </li>
+            <li>
+              <p><strong>Dịch vụ</strong> chỉ ứng dụng di động Luyện Tính Nhẩm Nhanh (Mental Math Speed Training).</p>
+            </li>
+            <li>
+              <p><strong>Bên Cung Cấp Dịch Vụ</strong> là bất kỳ đối tác cung cấp nền tảng công nghệ bên thứ ba nào được hợp tác để vận hành Dịch vụ, phân phối quảng cáo trên thiết bị di động, phân tích hiệu suất hoặc chẩn đoán sự cố ứng dụng (chẳng hạn như Google AdMob và Firebase).</p>
+            </li>
+            <li>
+              <p><strong>Dữ Liệu Sử Dụng</strong> là thông tin chẩn đoán kỹ thuật không mang tính định danh cá nhân được thu thập tự động thông qua các SDK của bên thứ ba khi Ứng dụng được khởi chạy hoặc sử dụng (ví dụ: sự kiện tương tác quảng cáo, nhật ký sự cố, dòng máy thiết bị, phiên bản hệ điều hành).</p>
+            </li>
+            <li>
+              <p><strong>Bạn</strong> là cá nhân người dùng truy cập hoặc chơi trên Ứng dụng.</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Section 2 -->
+      <section id="offline-first-architecture" class="policy-section">
+        <div data-lang="en">
+          <h2>Offline-First Architecture</h2>
+          <p>Mental Math Speed Training was architected from the ground up to empower users to practice arithmetic privately, securely, and seamlessly even without an active internet connection:</p>
+          <ul>
+            <li><strong>No Account Sign-up:</strong> You do not need an email, username, or password to access math practice modes, speed runs, or test labs.</li>
+            <li><strong>On-Device Storage:</strong> All exercise questions, personal best records, training streaks, accuracy metrics, and user configuration settings (vibration, audio volume, practice reminders) are written strictly to your device's sandboxed storage (Hive / SharedPreferences).</li>
+            <li><strong>Zero Central Answer Logging:</strong> We do not operate an external database that records or transmits the math calculations or specific answers You enter in the App.</li>
+          </ul>
+        </div>
+
+        <div data-lang="vi">
+          <h2>2. Kiến Trúc Hoạt Động Ngoại Tuyến (Offline-First)</h2>
+          <p>Ứng dụng Luyện Tính Nhẩm Nhanh được xây dựng từ nền tảng nhằm giúp người dùng rèn luyện khả năng tính nhẩm một cách an toàn, bảo mật và mượt mà ngay cả khi không có kết nối internet:</p>
+          <ul>
+            <li><strong>Không cần tạo tài khoản:</strong> Bạn không cần cung cấp email, tên đăng nhập hay mật khẩu để truy cập tất cả các chế độ luyện tập, thi tính nhanh hay các thử thách toán học.</li>
+            <li><strong>Lưu trữ trên thiết bị:</strong> Toàn bộ câu hỏi luyện tập, kỷ lục điểm số cá nhân, chuỗi ngày rèn luyện liên tục, tỷ lệ chính xác và cấu hình tùy chỉnh (rung, âm lượng, nhắc nhở giờ tập) đều được ghi nhận trực tiếp vào bộ nhớ cục bộ an toàn của máy (Hive / SharedPreferences).</li>
+            <li><strong>Không gửi phép tính về máy chủ trung tâm:</strong> Chúng tôi không vận hành bất kỳ hệ thống máy chủ cơ sở dữ liệu nào để lưu trữ hay thu thập các phép tính hoặc đáp án mà Bạn nhập trong Ứng dụng.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Section 3 -->
+      <section id="collecting-and-using-your-personal-information" class="policy-section">
+        <div data-lang="en">
+          <h2>Information Collection &amp; Usage</h2>
+          
+          <h3>Personal Data</h3>
+          <p>We <strong>do not</strong> request or collect direct personal identifiers from You. Specifically, We do not collect:</p>
+          <ul>
+            <li>First name, last name, or date of birth</li>
+            <li>Email address or telephone number</li>
+            <li>Home, school, or postal address</li>
+            <li>Credit card, banking, or billing credentials</li>
+            <li>Precise GPS or continuous location data</li>
+          </ul>
+
+          <h3>Usage Data &amp; Diagnostic Identifiers</h3>
+          <p>When You use the Application while connected to the internet, certified third-party SDKs may automatically process pseudonymous technical parameters to ensure application stability and display ads:</p>
+          <ul>
+            <li><strong>Device &amp; System Information:</strong> Device manufacturer, hardware model, operating system version (e.g., Android 14/15, iOS 17/18), system language, display resolution, and time zone.</li>
+            <li><strong>Advertising Identifiers:</strong> Mobile advertising identifiers, such as the Google Advertising ID (GAID) or ID for Advertisers (IDFA). These identifiers are resetable and user-controlled through your device operating system settings.</li>
+            <li><strong>Crash &amp; Diagnostic Logs:</strong> Stack traces, app performance metrics, and error logs collected anonymously to detect and resolve technical defects.</li>
+          </ul>
+        </div>
+
+        <div data-lang="vi">
+          <h2>3. Thu Thập &amp; Sử Dụng Thông Tin</h2>
+          
+          <h3>Dữ Liệu Cá Nhân</h3>
+          <p>Chúng tôi <strong>hoàn toàn KHÔNG</strong> yêu cầu hoặc thu thập bất kỳ thông tin định danh cá nhân trực tiếp nào từ Bạn. Cụ thể, Chúng tôi không thu thập:</p>
+          <ul>
+            <li>Họ tên đầy đủ hoặc ngày tháng năm sinh</li>
+            <li>Địa chỉ email hoặc số điện thoại liên lạc</li>
+            <li>Địa chỉ nhà riêng, trường học hoặc địa chỉ bưu điện</li>
+            <li>Thông tin tài khoản ngân hàng, thẻ tín dụng hoặc thanh toán</li>
+            <li>Dữ liệu định vị GPS chính xác hoặc vị trí theo thời gian thực</li>
+          </ul>
+
+          <h3>Dữ Liệu Sử Dụng &amp; Mã Định Danh Chẩn Đoán</h3>
+          <p>Khi Bạn sử dụng Ứng dụng trong lúc có kết nối internet, các bộ công cụ phát triển phần mềm (SDK) đối tác được chứng nhận có thể tự động xử lý một số thông số kỹ thuật ẩn danh nhằm đảm bảo sự ổn định của ứng dụng và hiển thị quảng cáo:</p>
+          <ul>
+            <li><strong>Thông tin Thiết bị &amp; Hệ điều hành:</strong> Hãng sản xuất, tên dòng máy phần cứng, phiên bản hệ điều hành (ví dụ: Android 14/15, iOS 17/18), ngôn ngữ hiển thị, độ phân giải màn hình và múi giờ.</li>
+            <li><strong>Mã Định Danh Quảng Cáo:</strong> Các mã nhận dạng quảng cáo di động, như Google Advertising ID (GAID) hoặc Apple IDFA. Các mã này hoàn toàn có thể được đặt lại hoặc xóa bởi Bạn trong phần cài đặt của thiết bị.</li>
+            <li><strong>Nhật Ký Sự Cố &amp; Báo Cáo Chẩn Đoán:</strong> Dấu vết ngăn xếp (stack traces), chỉ số hiệu năng hoạt động và nhật ký lỗi được thu thập ẩn danh để phát hiện sớm và sửa lỗi phần mềm.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Section 4 -->
+      <section id="third-party-services" class="policy-section">
+        <div data-lang="en">
+          <h2>Third-Party Services &amp; Advertising</h2>
+          <p>The Application integrates industry-standard third-party SDKs to support continued app development, crash troubleshooting, and monetization via advertisements:</p>
+
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Service / Partner</th>
+                  <th>Role &amp; Function</th>
+                  <th>Privacy Governance</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <strong>Google AdMob</strong>
+                    <small>Google LLC</small>
+                  </td>
+                  <td>Displays banner, interstitial, and rewarded video ads. May process advertising IDs and non-personal ad performance metrics to deliver contextually relevant advertisements.</td>
+                  <td><a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">Google Ads Policy</a></td>
+                </tr>
+                <tr>
+                  <td>
+                    <strong>Google UMP SDK</strong>
+                    <small>User Messaging Platform</small>
+                  </td>
+                  <td>Manages user consent choices in compliance with GDPR (European Economic Area &amp; UK), ePrivacy Directive, and regional privacy frameworks.</td>
+                  <td><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a></td>
+                </tr>
+                <tr>
+                  <td>
+                    <strong>Firebase Diagnostics</strong>
+                    <small>Google LLC</small>
+                  </td>
+                  <td>Collects aggregated, pseudonymous crash telemetry (Firebase Crashlytics) to identify bugs and maintain reliable app performance.</td>
+                  <td><a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener noreferrer">Firebase Privacy Center</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p><strong>Managing Personalized Ads:</strong> You can manage or disable personalized advertising anytime directly on your mobile device:</p>
+          <ul>
+            <li><strong>On Android:</strong> Open <em>Settings &rarr; Google &rarr; Ads</em> &rarr; tap <em>Reset advertising ID</em> or <em>Delete advertising ID</em>.</li>
+            <li><strong>On iOS:</strong> Open <em>Settings &rarr; Privacy &amp; Security &rarr; Tracking</em> &rarr; disable tracking permissions for apps.</li>
+          </ul>
+        </div>
+
+        <div data-lang="vi">
+          <h2>4. Dịch Vụ &amp; Quảng Cáo Của Bên Thứ Ba</h2>
+          <p>Ứng dụng tích hợp các SDK tiêu chuẩn công nghiệp từ các đối tác uy tín để duy trì phát triển sản phẩm, hỗ trợ chẩn đoán lỗi và duy trì nguồn kinh phí hoạt động thông qua quảng cáo:</p>
+
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Dịch Vụ / Đối Tác</th>
+                  <th>Vai Trò &amp; Chức Năng</th>
+                  <th>Chính Sách Quyền Riêng Tư</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <strong>Google AdMob</strong>
+                    <small>Google LLC</small>
+                  </td>
+                  <td>Hiển thị quảng cáo biểu ngữ (banner), quảng cáo xen kẽ (interstitial) và quảng cáo video có thưởng (rewarded video). Có thể xử lý mã định danh quảng cáo và số liệu thống kê hiệu suất quảng cáo phi cá nhân nhằm phân phối quảng cáo phù hợp với ngữ cảnh.</td>
+                  <td><a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">Chính sách Quảng cáo Google</a></td>
+                </tr>
+                <tr>
+                  <td>
+                    <strong>Google UMP SDK</strong>
+                    <small>User Messaging Platform</small>
+                  </td>
+                  <td>Quản lý sự đồng thuận và tùy chọn quyền riêng tư của người dùng tuân thủ theo GDPR (Khu vực Kinh tế Châu Âu &amp; Vương quốc Anh), Chỉ thị ePrivacy và các quy định bảo mật khu vực.</td>
+                  <td><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Chính sách Bảo mật Google</a></td>
+                </tr>
+                <tr>
+                  <td>
+                    <strong>Firebase Diagnostics</strong>
+                    <small>Google LLC</small>
+                  </td>
+                  <td>Thu thập số liệu chẩn đoán sự cố tổng hợp, ẩn danh (Firebase Crashlytics) để hỗ trợ đội ngũ kỹ thuật khắc phục lỗi và duy trì tính ổn định của ứng dụng.</td>
+                  <td><a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener noreferrer">Trung tâm Bảo mật Firebase</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p><strong>Quản Lý Quảng Cáo Cá Nhân Hóa:</strong> Bạn có thể kiểm soát hoặc tắt quảng cáo cá nhân hóa bất kỳ lúc nào trực tiếp trên thiết bị của mình:</p>
+          <ul>
+            <li><strong>Trên Android:</strong> Vào <em>Cài đặt &rarr; Google &rarr; Quảng cáo</em> &rarr; nhấn <em>Đặt lại mã nhận dạng cho quảng cáo</em> hoặc <em>Xóa mã nhận dạng cho quảng cáo</em>.</li>
+            <li><strong>Trên iOS:</strong> Vào <em>Cài đặt &rarr; Quyền riêng tư &amp; Bảo mật &rarr; Theo dõi</em> &rarr; tắt quyền cho phép ứng dụng yêu cầu theo dõi.</li>
+          </ul>
+        </div>
+      </section>
 
       <!-- Section 5 -->
-      <h2 id="device-permissions">Device Permissions</h2>
-      <p>Mental Math Speed Training requests minimal device permissions, strictly required to provide its functional features:</p>
-      <ul>
-        <li>
-          <strong>Notifications (<code>android.permission.POST_NOTIFICATIONS</code>):</strong><br>
-          Enables local reminders for your daily mental math training at the specific time of day chosen by You. All notification alarms are scheduled and triggered 100% locally on your device without transmitting data externally. You can enable or disable reminders anytime within the App's Settings.
-        </li>
-        <li>
-          <strong>Network Connection (<code>INTERNET</code> &amp; <code>ACCESS_NETWORK_STATE</code>):</strong><br>
-          Utilized exclusively by the Google AdMob SDK to load advertisements and verify active network status.
-        </li>
-        <li>
-          <strong>Haptics &amp; Vibration (<code>VIBRATE</code>):</strong><br>
-          Triggers subtle tactile haptic feedback during keypad entries, correct answers, or timer alerts to improve training rhythm and immersion.
-        </li>
-      </ul>
+      <section id="device-permissions" class="policy-section">
+        <div data-lang="en">
+          <h2>Device Permissions</h2>
+          <p>Mental Math Speed Training requests minimal device permissions, strictly required to provide its functional features:</p>
+          <ul>
+            <li>
+              <strong>Notifications (<code>android.permission.POST_NOTIFICATIONS</code>):</strong><br>
+              Enables local reminders for your daily mental math training at the specific time of day chosen by You. All notification alarms are scheduled and triggered 100% locally on your device without transmitting data externally. You can enable or disable reminders anytime within the App's Settings.
+            </li>
+            <li>
+              <strong>Network Connection (<code>INTERNET</code> &amp; <code>ACCESS_NETWORK_STATE</code>):</strong><br>
+              Utilized exclusively by the Google AdMob SDK to load advertisements and verify active network status.
+            </li>
+            <li>
+              <strong>Haptics &amp; Vibration (<code>VIBRATE</code>):</strong><br>
+              Triggers subtle tactile haptic feedback during keypad entries, correct answers, or timer alerts to improve training rhythm and immersion.
+            </li>
+          </ul>
+        </div>
+
+        <div data-lang="vi">
+          <h2>5. Quyền Truy Cập Thiết Bị</h2>
+          <p>Ứng dụng Luyện Tính Nhẩm Nhanh chỉ yêu cầu các quyền truy cập ở mức tối thiểu, hoàn toàn cần thiết để phục vụ các chức năng của ứng dụng:</p>
+          <ul>
+            <li>
+              <strong>Thông báo (<code>android.permission.POST_NOTIFICATIONS</code>):</strong><br>
+              Kích hoạt lời nhắc nhở học toán hàng ngày vào khung giờ do Bạn tự chọn. Toàn bộ thông báo nhắc nhở được lên lịch và kích hoạt hoàn toàn 100% cục bộ trên máy mà không truyền bất kỳ dữ liệu nào ra bên ngoài. Bạn có thể bật hoặc tắt thông báo bất cứ lúc nào trong Cài đặt của Ứng dụng.
+            </li>
+            <li>
+              <strong>Kết nối Mạng (<code>INTERNET</code> &amp; <code>ACCESS_NETWORK_STATE</code>):</strong><br>
+              Được sử dụng duy nhất bởi Google AdMob SDK để tải nội dung quảng cáo và kiểm tra trạng thái kết nối mạng của thiết bị.
+            </li>
+            <li>
+              <strong>Rung &amp; Phản hồi Xúc giác (<code>VIBRATE</code>):</strong><br>
+              Tạo phản hồi xúc giác nhẹ nhàng khi bấm bàn phím số, khi chọn đáp án đúng hoặc khi hết giờ làm bài để nâng cao trải nghiệm và nhịp điệu luyện tập.
+            </li>
+          </ul>
+        </div>
+      </section>
 
       <!-- Section 6 -->
-      <h2 id="data-retention-and-deletion">Data Retention &amp; Deletion</h2>
-      <p>Because your math training data is stored exclusively on your device:</p>
-      <ul>
-        <li><strong>Data Retention:</strong> Your training history, records, and settings remain on your Device for as long as the Application remains installed.</li>
-        <li><strong>Data Deletion:</strong> You have full control. You can permanently delete all local game data at any time by going to your device's <em>Settings &rarr; Apps &rarr; Mental Math Speed Training &rarr; Storage &rarr; Clear Data / Clear Storage</em>, or simply by uninstalling the Application.</li>
-      </ul>
+      <section id="data-retention-and-deletion" class="policy-section">
+        <div data-lang="en">
+          <h2>Data Retention &amp; Deletion</h2>
+          <p>Because your math training data is stored exclusively on your device:</p>
+          <ul>
+            <li><strong>Data Retention:</strong> Your training history, records, and settings remain on your Device for as long as the Application remains installed.</li>
+            <li><strong>Data Deletion:</strong> You have full control. You can permanently delete all local game data at any time by going to your device's <em>Settings &rarr; Apps &rarr; Mental Math Speed Training &rarr; Storage &rarr; Clear Data / Clear Storage</em>, or simply by uninstalling the Application.</li>
+          </ul>
+        </div>
+
+        <div data-lang="vi">
+          <h2>6. Lưu Trữ &amp; Quyền Xóa Dữ Liệu</h2>
+          <p>Vì dữ liệu luyện tập toán học được lưu trữ độc quyền trên chính thiết bị của bạn:</p>
+          <ul>
+            <li><strong>Lưu trữ dữ liệu:</strong> Lịch sử luyện tập, kỷ lục và các thiết lập tùy biến sẽ tồn tại trên Thiết bị của bạn chừng nào Ứng dụng vẫn được giữ trên máy.</li>
+            <li><strong>Xóa bỏ dữ liệu:</strong> Bạn hoàn toàn làm chủ dữ liệu của mình. Bạn có thể xóa vĩnh viễn toàn bộ dữ liệu ứng dụng bất kỳ lúc nào bằng cách vào <em>Cài đặt &rarr; Ứng dụng &rarr; Luyện Tính Nhẩm Nhanh &rarr; Bộ nhớ &rarr; Xóa dữ liệu / Xóa bộ nhớ</em>, hoặc chỉ đơn giản là gỡ cài đặt (uninstall) Ứng dụng.</li>
+          </ul>
+        </div>
+      </section>
 
       <!-- Section 7 -->
-      <h2 id="children-s-and-minors-privacy">Children's &amp; Minors' Privacy</h2>
-      <p>Mental Math Speed Training is an educational math tool suitable for students, teenagers, and adult learners who wish to sharpen their calculation agility.</p>
-      <p>The Application is <strong>not directed specifically at children under 13 years of age</strong> (or the relevant age threshold under applicable local jurisdiction), and We do not knowingly collect personal identifiable information from children.</p>
-      <p>If You are a parent or guardian and believe that your child has inadvertently provided Us with personal data, please contact Us immediately. We will promptly take necessary steps to inspect and remove such data.</p>
+      <section id="children-s-and-minors-privacy" class="policy-section">
+        <div data-lang="en">
+          <h2>Children's &amp; Minors' Privacy</h2>
+          <p>Mental Math Speed Training is an educational math tool suitable for students, teenagers, and adult learners who wish to sharpen their calculation agility.</p>
+          <p>The Application is <strong>not directed specifically at children under 13 years of age</strong> (or the relevant age threshold under applicable local jurisdiction), and We do not knowingly collect personal identifiable information from children.</p>
+          <p>If You are a parent or guardian and believe that your child has inadvertently provided Us with personal data, please contact Us immediately. We will promptly take necessary steps to inspect and remove such data.</p>
+        </div>
+
+        <div data-lang="vi">
+          <h2>7. Quyền Riêng Tư Của Trẻ Em &amp; Vị Thành Niên</h2>
+          <p>Luyện Tính Nhẩm Nhanh là công cụ rèn luyện toán học giáo dục hữu ích dành cho học sinh, thanh thiếu niên và mọi người dùng muốn nâng cao tốc độ phản xạ tính toán.</p>
+          <p>Ứng dụng <strong>không hướng mục tiêu cụ thể tới trẻ em dưới 13 tuổi</strong> (hoặc độ tuổi tương ứng theo quy định pháp luật sở tại), và Chúng tôi không cố ý thu thập bất kỳ thông tin nhận dạng cá nhân nào từ đối tượng trẻ em.</p>
+          <p>Nếu Bạn là cha mẹ hoặc người giám hộ hợp pháp và nhận thấy con em mình đã vô tình cung cấp thông tin cá nhân cho Chúng tôi, vui lòng liên hệ ngay lập tức. Chúng tôi sẽ nhanh chóng thực hiện các biện pháp cần thiết để kiểm tra và xóa bỏ dữ liệu đó.</p>
+        </div>
+      </section>
 
       <!-- Section 8 -->
-      <h2 id="security-of-your-data">Security of Your Data</h2>
-      <p>Because your math training results remain within the isolated sandbox provided by your mobile operating system (Android / iOS), your data benefits from rigorous device-level encryption and access restrictions.</p>
-      <p>While no transmission method across the internet or digital storage protocol can be guaranteed 100% immune, We adhere to industry-recognized security practices and partner exclusively with reputable platforms (such as Google) to safeguard technical data.</p>
+      <section id="security-of-your-data" class="policy-section">
+        <div data-lang="en">
+          <h2>Security of Your Data</h2>
+          <p>Because your math training results remain within the isolated sandbox provided by your mobile operating system (Android / iOS), your data benefits from rigorous device-level encryption and access restrictions.</p>
+          <p>While no transmission method across the internet or digital storage protocol can be guaranteed 100% immune, We adhere to industry-recognized security practices and partner exclusively with reputable platforms (such as Google) to safeguard technical data.</p>
+        </div>
+
+        <div data-lang="vi">
+          <h2>8. Bảo Mật Dữ Liệu Của Bạn</h2>
+          <p>Nhờ vào việc toàn bộ kết quả luyện tập toán học của bạn luôn nằm trong cơ chế hộp cát (sandbox) cô lập của hệ điều hành di động (Android / iOS), dữ liệu của bạn được bảo vệ bởi các tiêu chuẩn mã hóa và cơ chế phân quyền bảo mật cao nhất của thiết bị.</p>
+          <p>Mặc dù không có phương thức truyền tải qua internet hay phương thức lưu trữ điện tử nào an toàn tuyệt đối 100%, Chúng tôi luôn tuân thủ các quy chuẩn bảo mật công nghệ tiêu chuẩn quốc tế và chỉ hợp tác với các nền tảng công nghệ uy tín hàng đầu (như Google) để bảo đảm an toàn dữ liệu kỹ thuật.</p>
+        </div>
+      </section>
 
       <!-- Section 9 -->
-      <h2 id="links-to-other-websites">Links to Other Websites</h2>
-      <p>Our Service may occasionally include third-party links (for example, when clicking an advertisement). If You click on an external link, You will be directed to that third party's website or app store page.</p>
-      <p>We have no control over and assume no liability for the content, privacy policies, or practices of any third-party websites or services. We encourage You to review the privacy notices of any external site You visit.</p>
+      <section id="links-to-other-websites" class="policy-section">
+        <div data-lang="en">
+          <h2>Links to Other Websites</h2>
+          <p>Our Service may occasionally include third-party links (for example, when clicking an advertisement). If You click on an external link, You will be directed to that third party's website or app store page.</p>
+          <p>We have no control over and assume no liability for the content, privacy policies, or practices of any third-party websites or services. We encourage You to review the privacy notices of any external site You visit.</p>
+        </div>
+
+        <div data-lang="vi">
+          <h2>9. Liên Kết Đến Các Trang Web Khác</h2>
+          <p>Dịch vụ của Chúng tôi đôi khi có thể chứa các đường dẫn của bên thứ ba (ví dụ khi Bạn tương tác với một quảng cáo hiển thị). Nếu Bạn bấm vào liên kết ngoài, Bạn sẽ được dẫn đến trang web hoặc kho ứng dụng của bên thứ ba đó.</p>
+          <p>Chúng tôi không quản lý và không chịu bất kỳ trách nhiệm pháp lý nào về nội dung, chính sách bảo mật hay cách thức hoạt động của bất kỳ trang web hay dịch vụ bên thứ ba nào. Chúng tôi khuyến nghị Bạn nên đọc kỹ chính sách quyền riêng tư của từng trang web bên ngoài mà Bạn truy cập.</p>
+        </div>
+      </section>
 
       <!-- Section 10 -->
-      <h2 id="changes-to-this-privacy-policy">Changes to this Privacy Policy</h2>
-      <p>We may update Our Privacy Policy from time to time to accommodate future feature releases, legal requirements, or SDK updates. Any amendments will be published directly on this page with an updated <strong>"Last updated"</strong> revision date at the top.</p>
-      <p>You are encouraged to review this Privacy Policy periodically for any changes. Modifications become effective immediately once posted to this page.</p>
+      <section id="changes-to-this-privacy-policy" class="policy-section">
+        <div data-lang="en">
+          <h2>Changes to this Privacy Policy</h2>
+          <p>We may update Our Privacy Policy from time to time to accommodate future feature releases, legal requirements, or SDK updates. Any amendments will be published directly on this page with an updated <strong>"Last updated"</strong> revision date at the top.</p>
+          <p>You are encouraged to review this Privacy Policy periodically for any changes. Modifications become effective immediately once posted to this page.</p>
+        </div>
+
+        <div data-lang="vi">
+          <h2>10. Thay Đổi Chính Sách Quyền Riêng Tư Này</h2>
+          <p>Chúng tôi có thể cập nhật Chính sách Quyền riêng tư theo thời gian để phù hợp với các tính năng mới trong tương lai, quy định pháp luật hoặc bản cập nhật của các SDK đối tác. Mọi sửa đổi sẽ được công bố trực tiếp trên trang này kèm theo ngày sửa đổi <strong>"Cập nhật lần cuối"</strong> ở phần đầu trang.</p>
+          <p>Bạn nên định kỳ xem lại Chính sách Quyền riêng tư này để nắm bắt kịp thời các thay đổi. Các sửa đổi sẽ có hiệu lực ngay sau khi được đăng tải trên trang này.</p>
+        </div>
+      </section>
 
       <!-- Section 11 -->
-      <h2 id="contact-us">Contact Us</h2>
-      <p>If You have questions, comments, or suggestions concerning this Privacy Policy, please feel free to reach out to Us:</p>
-      <ul class="defs">
-        <li>
-          <p><strong>Organization:</strong> Innofly</p>
-        </li>
-        <li>
-          <p><strong>Email:</strong> <a href="mailto:info@innofly-software.com">info@innofly-software.com</a></p>
-        </li>
-        <li>
-          <p><strong>Official Website:</strong> <a href="https://innofly-software.com" target="_blank" rel="noopener noreferrer">https://innofly-software.com</a></p>
-        </li>
-        <li>
-          <p><strong>Country:</strong> Vietnam</p>
-        </li>
-      </ul>
+      <section id="contact-us" class="policy-section">
+        <div data-lang="en">
+          <h2>Contact Us</h2>
+          <p>If You have questions, comments, or suggestions concerning this Privacy Policy, please feel free to reach out to Us:</p>
+          <ul class="defs">
+            <li>
+              <p><strong>Organization:</strong> Innofly</p>
+            </li>
+            <li>
+              <p><strong>Email:</strong> <a href="mailto:info@innofly-software.com">info@innofly-software.com</a></p>
+            </li>
+            <li>
+              <p><strong>Official Website:</strong> <a href="https://innofly-software.com" target="_blank" rel="noopener noreferrer">https://innofly-software.com</a></p>
+            </li>
+            <li>
+              <p><strong>Country:</strong> Vietnam</p>
+            </li>
+          </ul>
+        </div>
+
+        <div data-lang="vi">
+          <h2>11. Thông Tin Liên Hệ</h2>
+          <p>Nếu Bạn có bất kỳ thắc mắc, phản hồi hoặc câu hỏi nào liên quan đến Chính sách Quyền riêng tư này, xin vui lòng liên hệ với Chúng tôi:</p>
+          <ul class="defs">
+            <li>
+              <p><strong>Tổ chức / Đơn vị:</strong> Innofly</p>
+            </li>
+            <li>
+              <p><strong>Email:</strong> <a href="mailto:info@innofly-software.com">info@innofly-software.com</a></p>
+            </li>
+            <li>
+              <p><strong>Trang web chính thức:</strong> <a href="https://innofly-software.com" target="_blank" rel="noopener noreferrer">https://innofly-software.com</a></p>
+            </li>
+            <li>
+              <p><strong>Quốc gia:</strong> Việt Nam</p>
+            </li>
+          </ul>
+        </div>
+      </section>
     </article>
 
     <!-- Footer -->
     <footer>
-      <p>&copy; 2026 Innofly. All rights reserved.</p>
+      <p data-lang="en">&copy; 2026 Innofly. All rights reserved.</p>
+      <p data-lang="vi">&copy; 2026 Innofly. Mọi quyền được bảo lưu.</p>
       <p><a href="mailto:info@innofly-software.com">info@innofly-software.com</a> &middot; <a href="https://innofly-software.com" target="_blank" rel="noopener noreferrer">innofly-software.com</a></p>
     </footer>
   </main>
+
+  <!-- Floating Controls (Back to Top) -->
+  <div class="floating-controls" id="floatingControls" aria-label="Quick actions">
+    <button type="button" class="floating-btn" id="floatingTopBtn" title="Lên đầu trang / Back to top" aria-label="Back to top">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="18 15 12 9 6 15"></polyline>
+      </svg>
+    </button>
+  </div>
 </body>
 </html>
